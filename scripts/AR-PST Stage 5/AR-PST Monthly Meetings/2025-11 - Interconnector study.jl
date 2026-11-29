@@ -1,3 +1,8 @@
+# ====================================================================================
+# ARCHIVED: kept for reference only and no longer maintained.
+# This script may not run with the current package versions or data layout of this repository.
+# ====================================================================================
+
 #%% Initialise all dependencies and packages
 using Pkg
 using PISP

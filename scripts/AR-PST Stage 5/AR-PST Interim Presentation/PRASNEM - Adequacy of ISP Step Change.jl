@@ -1,3 +1,8 @@
+# ====================================================================================
+# ARCHIVED: kept for reference only and no longer maintained.
+# This script may not run with the current package versions or data layout of this repository.
+# ====================================================================================
+
 # Tutorial: Assessing adequacy of the ISP with PRASNEM.jl and PRAS
 # Goal: Present how to create pras-files using PRASNEM, run simple adequacy assessments, and visualise results
 
