@@ -14,7 +14,11 @@ using CSV
 using Statistics
 
 # Include the function to assess adequacy and read results
-include("../../functions/all_functions.jl");
+include("../../../../functions/all_functions.jl");
+
+# Folder with all datasets and simulation results (change to your local data folder)
+base_path = "Z://"
+mkpath(joinpath(@__DIR__, "figures")) # Folder for the exported figures (created if it does not exist)
 
 #%%
 
@@ -31,8 +35,8 @@ for (i, ref) in enumerate(refs)
     for (j, ty) in enumerate(tys)
         for (k, poe) in enumerate(poes)
             #println("Processing reference year $ref, target year $ty, and PoE $poe...")
-            pisp_input_folder = joinpath("Z:/", "pisp-datasets", "out-ref$(ref)-poe$(poe)", "csv")
-            pras_folder = joinpath("Z:/", "pras-files", "out-ref$(ref)-poe$(poe)")
+            pisp_input_folder = joinpath(base_path, "pisp-datasets", "base", "out-ref$(ref)-poe$(poe)", "csv")
+            pras_folder = joinpath(base_path, "pras-files", "out-ref$(ref)-poe$(poe)")
 
             sys = PRASNEM.create_pras_system(DateTime("$(ty)-01-01 00:00:00", dateformat"yyyy-mm-dd HH:MM:SS"), 
                                             DateTime("$(ty)-12-31 23:00:00", dateformat"yyyy-mm-dd HH:MM:SS"), 

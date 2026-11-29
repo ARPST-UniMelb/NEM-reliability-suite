@@ -10,9 +10,10 @@ using PRAS
 using PRASNEM
 using Statistics
 
-include("../../../../functions/read_results.jl")
-include("../../../../functions/assess_adequacy_resilience_heatwave.jl");
-include("../../../../functions/assess_adequacy_resilience_VRE_drought.jl");
+include("../../../../functions/all_functions.jl");
+
+# Folder with all datasets and simulation results (change to your local data folder)
+base_path = "Z://"
 
 #%% Heatwave runs!
 
@@ -28,7 +29,7 @@ include("../../../../functions/assess_adequacy_resilience_VRE_drought.jl");
 # for resilience_event in resilience_events
 #     for ty in target_years
 #         for (ref, poe, scen) in ref_poe_scen_sets
-#             ens = assess_adequacy_resilience(ty, ref, poe, samples, scen, "Z://";
+#             ens = assess_adequacy_resilience(ty, ref, poe, samples, scen, base_path;
 #                 DER_parameters=DER_parameters,
 #                 case_name=case_name,
 #                 solver="Gurobi",
@@ -67,7 +68,7 @@ for (vre_drought_area, vre_drought_days) in vre_drought_area_day_sets
     vre_drought_regions = vcat([area2region[area] for area in vre_drought_area]...)
     for ty in target_years
         for (ref, poe, scen) in ref_poe_scen_sets
-            ens = assess_adequacy_resilience_VRE_drought(ty, ref, poe, samples, scen, "Z://";
+            ens = assess_adequacy_resilience_VRE_drought(ty, ref, poe, samples, scen, base_path;
                 DER_parameters=DER_parameters,
                 case_name=case_name,
                 solver="Gurobi",

@@ -9,6 +9,9 @@ using StatsPlots
 
 include(joinpath(@__DIR__, "../../../../functions/all_functions.jl"));
 
+# Folder with all datasets and simulation results (change to your local data folder)
+base_path = "Z://"
+
 #%%
 
 target_years = [2025, 2030, 2035, 2040]
@@ -16,7 +19,7 @@ ref_poe_scen_sets = [(ref, poe, 2) for ref in collect(2011:2023) for poe in [10,
 samples = 100
 
 
-r = create_summary("baseVPP";
+r = create_summary("baseVPP"; base_path=base_path,
    samples=samples, 
    storage_case="reoptimised", 
    ref_poe_scen_sets=ref_poe_scen_sets,
@@ -26,10 +29,10 @@ r = create_summary("baseVPP";
 
 case = "baseVPP"
 
-pras_folder = "Z:/pras-files/$case/"
+pras_folder = joinpath(base_path, "pras-files", case)
 pras_filenames = readdir(joinpath(pras_folder, "out-ref2011-poe10"))
 
-schedules_folder = "Z:/schedules/$case/"
+schedules_folder = joinpath(base_path, "schedules", case)
 simspecs = SequentialMonteCarlo(samples=3, seed=1234)
 resspecs = (StorageEnergy(),)
 
@@ -78,9 +81,9 @@ for (i, (ref, poe, scen)) in enumerate(ref_poe_scen_sets)
       all_socs_derated[findfirst(target_years .== target_year), i, 1:length(sys.timestamps)] .= sum(se.energy_mean, dims=1)[:] ./ all_max_energy
 
       # And get the shortfalls
-      res = mean(sum(SchedNEM.readSfMatrix(joinpath("Z:/results/$case/", "out-ref$(ref)-poe$(poe)", "ty$(target_year)", "sf_samples_reoptimised_s2_batch1.csv")), dims=1), dims=3)[:]
-      res_derated = mean(sum(SchedNEM.readSfMatrix(joinpath("Z:/results/$case/", "out-ref$(ref)-poe$(poe)", "ty$(target_year)", "sf_samples_derated_s2_batch1.csv")), dims=1), dims=3)[:]
-      res_greedy = mean(sum(SchedNEM.readSfMatrix(joinpath("Z:/results/$case/", "out-ref$(ref)-poe$(poe)", "ty$(target_year)", "sf_samples_greedy_s2_batch1.csv")), dims=1), dims=3)[:]
+      res = mean(sum(SchedNEM.readSfMatrix(joinpath(base_path, "results", case, "out-ref$(ref)-poe$(poe)", "ty$(target_year)", "sf_samples_reoptimised_s2_batch1.csv")), dims=1), dims=3)[:]
+      res_derated = mean(sum(SchedNEM.readSfMatrix(joinpath(base_path, "results", case, "out-ref$(ref)-poe$(poe)", "ty$(target_year)", "sf_samples_derated_s2_batch1.csv")), dims=1), dims=3)[:]
+      res_greedy = mean(sum(SchedNEM.readSfMatrix(joinpath(base_path, "results", case, "out-ref$(ref)-poe$(poe)", "ty$(target_year)", "sf_samples_greedy_s2_batch1.csv")), dims=1), dims=3)[:]
 
       all_mean_shortfalls[findfirst(target_years .== target_year), i, 1:length(sys.timestamps)] .= res
       all_mean_shortfalls_derated[findfirst(target_years .== target_year), i, 1:length(sys.timestamps)] .= res_derated

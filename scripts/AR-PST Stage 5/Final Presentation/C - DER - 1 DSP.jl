@@ -9,24 +9,28 @@ using StatsPlots
 
 include(joinpath(@__DIR__, "../../../functions/all_functions.jl"));
 
+# Folder with all datasets and simulation results (change to your local data folder)
+base_path = "Z://"
+mkpath(joinpath(@__DIR__, "figures")) # Folder for the exported figures (created if it does not exist)
+
 #%%
 
 ref_poe_scen_sets = [(2019, 50, 2), (2011,10,2)] 
 
-r_greedy = create_summary("baseVPP"; 
+r_greedy = create_summary("baseVPP"; base_path=base_path, 
    samples=500, 
    storage_case="greedy", 
    ref_poe_scen_sets=ref_poe_scen_sets)
 res_greedy = unstack(r_greedy.metrics, :metric, :value)
 
 
-r_derated = create_summary("baseVPP"; 
+r_derated = create_summary("baseVPP"; base_path=base_path, 
    samples=500, 
    storage_case="derated", 
    ref_poe_scen_sets=ref_poe_scen_sets)
 res_derated = unstack(r_derated.metrics, :metric, :value)
 
-r_reoptimised = create_summary("baseVPP"; 
+r_reoptimised = create_summary("baseVPP"; base_path=base_path, 
    samples=500, 
    storage_case="reoptimised", 
    ref_poe_scen_sets=ref_poe_scen_sets)
@@ -34,7 +38,7 @@ res_reoptimised = unstack(r_reoptimised.metrics, :metric, :value)
 
 #%%
 
-r_greedy_DSP = create_summary("baseHalfDR"; 
+r_greedy_DSP = create_summary("baseHalfDR"; base_path=base_path, 
    samples=500, 
    storage_case="greedy", 
    ref_poe_scen_sets=ref_poe_scen_sets)
@@ -42,14 +46,14 @@ r_greedy_DSP = create_summary("baseHalfDR";
 res_greedy_DSP = unstack(r_greedy_DSP.metrics, :metric, :value)
 
 
-r_derated_DSP = create_summary("baseHalfDR"; 
+r_derated_DSP = create_summary("baseHalfDR"; base_path=base_path, 
    samples=500, 
    storage_case="derated", 
    ref_poe_scen_sets=ref_poe_scen_sets)
 
 res_derated_DSP = unstack(r_derated_DSP.metrics, :metric, :value)
 
-r_reoptimised_DSP = create_summary("baseHalfDR"; 
+r_reoptimised_DSP = create_summary("baseHalfDR"; base_path=base_path, 
    samples=500, 
    storage_case="reoptimised", 
    ref_poe_scen_sets=ref_poe_scen_sets)

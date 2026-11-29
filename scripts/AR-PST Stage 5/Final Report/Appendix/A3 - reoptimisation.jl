@@ -21,11 +21,15 @@ nsamples = 100
 seed = 2
 case = "base"
 
+# Folder with all datasets and simulation results (change to your local data folder)
+base_path = "Z://"
+mkpath(joinpath(@__DIR__, "figures")) # Folder for the exported figures (created if it does not exist)
+
 # File paths (adjust as necessary)
-base_folder_pisp = joinpath("Z:/", "pisp-datasets", case)
-base_folder_pras = joinpath("Z:/", "pras-files", case)
-base_folder_schedules = joinpath("Z:/", "schedules", case)
-base_folder_results = joinpath("Z:/", "results", case)
+base_folder_pisp = joinpath(base_path, "pisp-datasets", case)
+base_folder_pras = joinpath(base_path, "pras-files", case)
+base_folder_schedules = joinpath(base_path, "schedules", case)
+base_folder_results = joinpath(base_path, "results", case)
 
 pisp_input_folder = joinpath(base_folder_pisp, "out-ref$(reference_year)-poe$(poe)", "csv")
 pras_folder = joinpath(base_folder_pras, "out-ref$(reference_year)-poe$(poe)")
@@ -62,7 +66,7 @@ idx_start = 4633
 # First just look at the original system schedule
 DER_parameters = PRASNEM.get_DER_parameters()
 
-m = SchedNEM.build_operation_model(sys_original; input_folder="Z:/pisp-datasets/base/out-ref2011-poe10/csv", 
+m = SchedNEM.build_operation_model(sys_original; input_folder=joinpath(base_path, "pisp-datasets", "base", "out-ref2011-poe10", "csv"), 
    optimiser=Gurobi.Optimizer(),
    DER_parameters=DER_parameters)
 
@@ -118,7 +122,7 @@ initial_soc_stor, initial_soc_genstor,
         p_gen_initial, gon_initial, stup_before, 
         shdw_before, gen_fail_before = SchedNEM.get_system_parameters(res, idx_start, 48, m[:genOpDetails], genAv.available[:, :, sample])  
 
-m_expectation = SchedNEM.build_operation_model(sys_original; input_folder="Z:/pisp-datasets/base/out-ref2011-poe10/csv", 
+m_expectation = SchedNEM.build_operation_model(sys_original; input_folder=joinpath(base_path, "pisp-datasets", "base", "out-ref2011-poe10", "csv"), 
    optimiser=Gurobi.Optimizer(),
    DER_parameters=DER_parameters)
 

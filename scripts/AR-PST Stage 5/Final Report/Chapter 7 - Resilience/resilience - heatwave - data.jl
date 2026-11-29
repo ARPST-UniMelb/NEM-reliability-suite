@@ -6,6 +6,7 @@ using Pkg; Pkg.activate(".")
 
 using PRASNEM
 using PRAS
+using SchedNEM
 using CSV
 using DataFrames
 using Dates
@@ -18,7 +19,8 @@ ref = 2017
 poe = 10
 scenario = 2
 
-base_path = "Z://"
+base_path = "Z://" # Folder with all datasets and simulation results (change to your local data folder)
+mkpath(joinpath(@__DIR__, "figures")) # Folder for the exported figures (created if it does not exist)
 resilience_folder = joinpath(base_path, "resilience", "heatwave-ref2017-ty2038-v5")
 
 pisp_input_folder = joinpath(base_path, "pisp-datasets", "base", "out-ref2017-poe10", "csv")
@@ -196,7 +198,7 @@ xticks!(t[1:24:end], string.(Date.(sys.timestamps[t[1:24:end]])))
 
 # What regions provide renewables in this event?
 
-s = SchedNEM.read_schedule(joinpath("Z:/schedules/base/out-ref2017-poe10-heatwave-ref2017-ty2038-v4/ty2040", "2040-ref2017-poe50-s2.h5"))
+s = SchedNEM.read_schedule(joinpath(base_path, "schedules", "base", "out-ref2017-poe10-heatwave-ref2017-ty2038-v4", "ty$(target_year)", "$(target_year)-ref$(ref)-poe$(poe)-s$(scenario).h5"))
 #%%
 vre_idxs = findall(x -> x in ["Wind", "LargePV", "RoofPV"], sys.generators.categories)
 vre_per_region = [sum(sys.generators.capacity[intersect(vre_idxs, sys.region_gen_idxs[i]), :], dims=1)[:] for i in 1:length(sys.regions)]

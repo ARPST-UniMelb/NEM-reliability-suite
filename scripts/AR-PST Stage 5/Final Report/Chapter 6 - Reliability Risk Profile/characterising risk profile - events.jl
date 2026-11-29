@@ -10,25 +10,30 @@ using StatsPlots
 
 include(joinpath(@__DIR__, "../../../../functions/all_functions.jl"));
 
+# Folder with all datasets and simulation results (change to your local data folder)
+base_path = "Z://"
+mkpath(joinpath(@__DIR__, "figures")) # Folder for the exported figures (created if it does not exist)
+
 
 #%%
 
 ref_poe_scen_sets = [(ref, poe, 2) for ref in collect(2011:2023) for poe in [10, 50]]
 samples = 100
+target_years = [2025, 2030, 2035, 2040]
 
-r_greedy = create_summary("baseVPP";
+r_greedy = create_summary("baseVPP"; base_path=base_path,
    samples=samples, 
    storage_case="greedy", 
    ref_poe_scen_sets=ref_poe_scen_sets,
    )
 
-r_derated = create_summary("baseVPP";
+r_derated = create_summary("baseVPP"; base_path=base_path,
    samples=samples, 
    storage_case="derated", 
    ref_poe_scen_sets=ref_poe_scen_sets,
    )
 
-r = create_summary("baseVPP";
+r = create_summary("baseVPP"; base_path=base_path,
    samples=samples, 
    storage_case="reoptimised", 
    ref_poe_scen_sets=ref_poe_scen_sets,
@@ -38,7 +43,7 @@ r = create_summary("baseVPP";
 #%% ========================================================================================
 
 duration_bins = collect(0:1:maximum(r.events.duration_hrs) + 1)
-magnitude_bins = collect(0:0.002:(maximum(r.events.magnitude_mwh ./ r.events.total_load_mw) .* 1e3 + 0.001))
+magnitude_bins = collect(0:0.002:(maximum(r.events.magnitude_mwh ./ r.events.total_load_mwh) .* 1e3 + 0.001))
 
 total_samples = length(ref_poe_scen_sets) * samples
 
@@ -53,7 +58,7 @@ function make_duration_use_plot(ev_greedy, ev_derated, ev_reoptimised, target_ye
    total_samples = length(ref_poe_scen_sets) * samples
 
    xlims_overall = (0, 26)# (0, maximum(r.events.duration_hrs) + 1)
-   ylims_overall = (-0.002, 0.125) #maximum(r.events.magnitude_mwh ./ r.events.total_load_mw) .* 1e3 + 0.001)
+   ylims_overall = (-0.002, 0.125) #maximum(r.events.magnitude_mwh ./ r.events.total_load_mwh) .* 1e3 + 0.001)
 
    yticks_overall = 0:0.025:ylims_overall[2]
    xticks_overall = 0:3:xlims_overall[2]
@@ -75,9 +80,9 @@ function make_duration_use_plot(ev_greedy, ev_derated, ev_reoptimised, target_ye
    ev_reoptimised = copy(ev_reoptimised.events[ev_reoptimised.events.year .== target_year, :])
 
    # Scatter plot
-   p_scatter = scatter(ev_reoptimised.duration_hrs, ev_reoptimised.magnitude_mwh ./ ev_reoptimised.total_load_mw .* 1e3, c=3; kwargs_scatter...)
-   p_scatter = scatter!(ev_derated.duration_hrs, ev_derated.magnitude_mwh ./ ev_derated.total_load_mw .* 1e3, c=2; kwargs_scatter...)
-   p_scatter = scatter!(ev_greedy.duration_hrs, ev_greedy.magnitude_mwh ./ ev_greedy.total_load_mw .* 1e3, c=1; kwargs_scatter...)
+   p_scatter = scatter(ev_reoptimised.duration_hrs, ev_reoptimised.magnitude_mwh ./ ev_reoptimised.total_load_mwh .* 1e3, c=3; kwargs_scatter...)
+   p_scatter = scatter!(ev_derated.duration_hrs, ev_derated.magnitude_mwh ./ ev_derated.total_load_mwh .* 1e3, c=2; kwargs_scatter...)
+   p_scatter = scatter!(ev_greedy.duration_hrs, ev_greedy.magnitude_mwh ./ ev_greedy.total_load_mwh .* 1e3, c=1; kwargs_scatter...)
 
    # Duration histogram
    p_duration_hist = stephist(ev_greedy.duration_hrs, bins=duration_bins, label="", c=1; kwargs_duration_hist...)
@@ -86,9 +91,9 @@ function make_duration_use_plot(ev_greedy, ev_derated, ev_reoptimised, target_ye
 
   # USE histogram
    hist_values = zeros(3,length(magnitude_bins) - 1)
-   hist_values[1,:] = [sum((ev_greedy.magnitude_mwh ./ ev_greedy.total_load_mw .* 1e3) .>= x) for x in magnitude_bins][1:end-1]  .- [sum((ev_greedy.magnitude_mwh ./ ev_greedy.total_load_mw .* 1e3) .>= x) for x in magnitude_bins][2:end]
-   hist_values[2,:] = [sum((ev_derated.magnitude_mwh ./ ev_derated.total_load_mw .* 1e3) .>= x) for x in magnitude_bins][1:end-1] .- [sum((ev_derated.magnitude_mwh ./ ev_derated.total_load_mw .* 1e3) .>= x) for x in magnitude_bins][2:end]
-   hist_values[3,:] = [sum((ev_reoptimised.magnitude_mwh ./ ev_reoptimised.total_load_mw .* 1e3) .>= x) for x in magnitude_bins][1:end-1] .- [sum((ev_reoptimised.magnitude_mwh ./ ev_reoptimised.total_load_mw .* 1e3) .>= x) for x in magnitude_bins][2:end]
+   hist_values[1,:] = [sum((ev_greedy.magnitude_mwh ./ ev_greedy.total_load_mwh .* 1e3) .>= x) for x in magnitude_bins][1:end-1]  .- [sum((ev_greedy.magnitude_mwh ./ ev_greedy.total_load_mwh .* 1e3) .>= x) for x in magnitude_bins][2:end]
+   hist_values[2,:] = [sum((ev_derated.magnitude_mwh ./ ev_derated.total_load_mwh .* 1e3) .>= x) for x in magnitude_bins][1:end-1] .- [sum((ev_derated.magnitude_mwh ./ ev_derated.total_load_mwh .* 1e3) .>= x) for x in magnitude_bins][2:end]
+   hist_values[3,:] = [sum((ev_reoptimised.magnitude_mwh ./ ev_reoptimised.total_load_mwh .* 1e3) .>= x) for x in magnitude_bins][1:end-1] .- [sum((ev_reoptimised.magnitude_mwh ./ ev_reoptimised.total_load_mwh .* 1e3) .>= x) for x in magnitude_bins][2:end]
 
    y = repeat(repeat(magnitude_bins[1:end-1], inner=2), 1, 3)
    x = hcat(zeros(3,1), repeat(hist_values, inner=(1,2))[:,1:end-1])
