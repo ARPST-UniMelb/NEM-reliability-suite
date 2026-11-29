@@ -32,7 +32,12 @@ Pkg.instantiate()
 
 All code snippets below assume the REPL is running in the repository root folder.
 
-Now we can start collecting the public ISP data with `PISP`. Note that this requires an active internet connection and may take some time.
+Now we can create the datasets from the public 2024 ISP data with `PISP`. Note that this may take some time.
+
+> [!IMPORTANT]
+> **2024 ISP input files:** AEMO updated the 2024 ISP data files in June 2026. These updates introduce breaking changes (e.g. some trace files are not available anymore or are only from ISP26). To reproduce the AR-PST Stage 5 results, use the original files (downloaded before June 2026): please contact the research team to obtain them, or download the traces manually via the [Web Archive](https://web.archive.org/web/20251117135835/https://www.aemo.com.au/energy-systems/major-publications/integrated-system-plan-isp/2024-integrated-system-plan-isp).
+>
+> Copy the original files into the folder passed as `downloadpath` (keeping their folder structure, i.e. `zip/` including `zip/Traces/`, and the three `.xlsx` workbooks) and set `download_from_AEMO = false`. Otherwise `PISP` downloads the current (updated) files from AEMO's website.
 
 ```julia
 using PISP
@@ -43,7 +48,8 @@ poe             = 10 # Probability of exceedance (POE) for demand
 target_years    = [2030, 2031]
 
 PISP.build_ISP24_datasets(
-    downloadpath = joinpath(pwd(), "data", "pisp-downloads"),
+    downloadpath = joinpath(pwd(), "data", "pisp-downloads"), # folder with the original 2024 ISP files (see note above)
+    download_from_AEMO = false,
     poe          = poe,
     reftrace     = reference_trace,
     years        = target_years,
@@ -130,7 +136,7 @@ There are multiple parameters that can be adjusted when generating the dataset f
 | Parameter           | Default       | Description                                                                                                                        |
 | ------------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 |downloadpath|"../../data-download"| Path where all files from AEMO's website will be downloaded and extracted
-|download_from_AEMO|true| Whether to download files from AEMO's website
+|download_from_AEMO|true| Whether to download files from AEMO's website (set to `false` when using the original 2024 ISP files, see note above)
 |poe|10| Probability of exceedance (POE) for demand: 10% or 50%
 |reftrace|4006| Reference weather year trace: select among 2011 - 2023 or 4006 (trace for the ODP)
 |years|[2025]| Calendar years for which to build the time-varying schedules: select among 2025 - 2050

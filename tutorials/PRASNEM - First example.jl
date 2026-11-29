@@ -13,11 +13,12 @@ using Plots
 using Measures
 
 #%% ================= Creating a PRAS file with PRASNEM ===============================
-#Create PRAS file for 2026
-start_dt = DateTime("2026-01-01 00:00:00", dateformat"yyyy-mm-dd HH:MM:SS")
-end_dt = DateTime("2026-12-31 23:00:00", dateformat"yyyy-mm-dd HH:MM:SS")
-input_folder = joinpath(pwd(), "data", "csv")
-timeseries_folder = joinpath(input_folder, "schedule-2026")
+# Create PRAS system for the small sample dataset included in this repository (9-11 Feb 2040, ISP scenario 2 "Step Change")
+# For full years, first create the datasets with PISP (see README and "PISP - Dataset example.jl") and adjust the paths and dates below
+start_dt = DateTime("2040-02-09 00:00:00", dateformat"yyyy-mm-dd HH:MM:SS")
+end_dt = DateTime("2040-02-11 23:00:00", dateformat"yyyy-mm-dd HH:MM:SS")
+input_folder = joinpath(@__DIR__, "..", "data", "pisp-datasets", "out-ref2017-poe10", "csv")
+timeseries_folder = joinpath(input_folder, "schedule-09022040-11022040")
 sys = PRASNEM.create_pras_system(start_dt, end_dt, input_folder, timeseries_folder; output_folder="", regions_selected=collect(1:12))
 
 #%% ================= Evaluating adequacy with PRAS ===============================
@@ -40,4 +41,4 @@ println(NEUE(sf))
 println("NEUE by subregion [%]: ")
 println(round.(sum(sf.shortfall_mean,dims=2) ./ sum(sys.regions.load, dims=2) .* 100, digits=4)[:])
 println("NEUE by state:")
-neue_by_state = PRASNEM.NEUE_area(sys, sf; bus_file_path=joinpath(pwd(), "data", "csv", "Bus.csv"));
+neue_by_state = PRASNEM.NEUE_area(sys, sf; bus_file_path=joinpath(input_folder, "Bus.csv"));
