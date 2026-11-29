@@ -18,7 +18,8 @@ include("../../../../functions/all_functions.jl");
 #%%
 
 target_years = [2040]
-base_path = "Z://"
+base_path = "Z://" # Folder with all datasets and simulation results (change to your local data folder)
+mkpath(joinpath(@__DIR__, "figures")) # Folder for the exported figures (created if it does not exist)
 samples = 1500
 
 r_res = create_summary("base";

@@ -9,7 +9,11 @@ using PRAS
 using SchedNEM
 using StatsPlots
 
-include(joinpath(@__DIR__, "../../../functions/all_functions.jl"));
+include(joinpath(@__DIR__, "../../../../functions/all_functions.jl"));
+
+# Folder with all datasets and simulation results (change to your local data folder)
+base_path = "Z://"
+mkpath(joinpath(@__DIR__, "figures")) # Folder for the exported figures (created if it does not exist)
 
 #%%
 
@@ -19,28 +23,28 @@ target_years = collect(2025:5:2040)
 samples = 500
 storage_case = "reoptimised"
 
-r_supply = create_summary("base";
+r_supply = create_summary("base"; base_path=base_path,
    samples=samples, 
    storage_case=storage_case,  
    ref_poe_scen_sets=ref_poe_scen_sets,
    resilience_events=[],
    )
 
-r_LowEV = create_summary("baseLowEV";
+r_LowEV = create_summary("baseLowEV"; base_path=base_path,
    samples=samples, 
    storage_case=storage_case, 
    ref_poe_scen_sets=ref_poe_scen_sets,
    resilience_events=[],
    )
 
-r_EV = create_summary("baseEV";
+r_EV = create_summary("baseEV"; base_path=base_path,
    samples=samples, 
    storage_case=storage_case, 
    ref_poe_scen_sets=ref_poe_scen_sets,
    resilience_events=[],
    )
 
-r_VPPlow = create_summary("baseLowVPP";
+r_VPPlow = create_summary("baseLowVPP"; base_path=base_path,
    samples=samples, 
    storage_case=storage_case,  
    ref_poe_scen_sets=ref_poe_scen_sets,
@@ -48,35 +52,35 @@ r_VPPlow = create_summary("baseLowVPP";
    target_years=[2035, 2040],
    )
 
-r_VPP = create_summary("baseVPP";
+r_VPP = create_summary("baseVPP"; base_path=base_path,
    samples=samples, 
    storage_case=storage_case,  
    ref_poe_scen_sets=ref_poe_scen_sets,
    resilience_events=[],
    )
 
-r_DR = create_summary("baseDR";
+r_DR = create_summary("baseDR"; base_path=base_path,
    samples=samples, 
    storage_case=storage_case,  
    ref_poe_scen_sets=ref_poe_scen_sets,
    resilience_events=[],
    )
 
-r_HalfDR = create_summary("baseHalfDR";
+r_HalfDR = create_summary("baseHalfDR"; base_path=base_path,
    samples=samples, 
    storage_case=storage_case,  
    ref_poe_scen_sets=ref_poe_scen_sets,
    resilience_events=[],
    )
 
-r_lowDRnoVPP = create_summary("baseLowDRnoVPP";
+r_lowDRnoVPP = create_summary("baseLowDRnoVPP"; base_path=base_path,
    samples=100,#samples, 
    storage_case=storage_case,  
    ref_poe_scen_sets=ref_poe_scen_sets,
    resilience_events=[],
    )
 
-r_DRnoVPP = create_summary("baseDRnoVPP";
+r_DRnoVPP = create_summary("baseDRnoVPP"; base_path=base_path,
    samples=100,#samples, 
    storage_case=storage_case,  
    ref_poe_scen_sets=ref_poe_scen_sets,

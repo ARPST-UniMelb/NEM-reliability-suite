@@ -12,27 +12,31 @@ using PRASNEM
 using Statistics
 using StatsPlots
 
-include("../../../../functions/read_results.jl")
+include("../../../../functions/all_functions.jl");
+
+# Folder with all datasets and simulation results (change to your local data folder)
+base_path = "Z://"
+mkpath(joinpath(@__DIR__, "figures")) # Folder for the exported figures (created if it does not exist)
 
 
 #%%
 ty = [2040]
 
-r_7days_greedy = create_summary("baseVPP"; 
+r_7days_greedy = create_summary("baseVPP"; base_path=base_path, 
    samples=500, 
    storage_case="greedy", 
    ref_poe_scen_sets=[],
    resilience_events=["out-ref2019-poe50-vre_drought_area12345_day7"],
    target_years = ty)
 
-r_7days_derated = create_summary("baseVPP"; 
+r_7days_derated = create_summary("baseVPP"; base_path=base_path, 
    samples=500, 
    storage_case="derated", 
    ref_poe_scen_sets=[],
    resilience_events=["out-ref2019-poe50-vre_drought_area12345_day7"],
    target_years = ty)
 
-r_7days_reoptimised = create_summary("baseVPP"; 
+r_7days_reoptimised = create_summary("baseVPP"; base_path=base_path, 
    samples=500, 
    storage_case="reoptimised", 
    ref_poe_scen_sets=[],
@@ -40,28 +44,28 @@ r_7days_reoptimised = create_summary("baseVPP";
    target_years = ty)
 
 
-r_7days_greedy_DR = create_summary("baseDR"; 
+r_7days_greedy_DR = create_summary("baseDR"; base_path=base_path, 
    samples=500, 
    storage_case="greedy", 
    ref_poe_scen_sets=[],
    resilience_events=["out-ref2019-poe50-vre_drought_area12345_day7"],
    target_years = ty)
 
-r_7days_derated_DR = create_summary("baseDR"; 
+r_7days_derated_DR = create_summary("baseDR"; base_path=base_path, 
    samples=500, 
    storage_case="derated", 
    ref_poe_scen_sets=[],
    resilience_events=["out-ref2019-poe50-vre_drought_area12345_day7"],
    target_years = ty)
 
-r_7days_reoptimised_DR = create_summary("baseDR"; 
+r_7days_reoptimised_DR = create_summary("baseDR"; base_path=base_path, 
    samples=500, 
    storage_case="reoptimised", 
    ref_poe_scen_sets=[],
    resilience_events=["out-ref2019-poe50-vre_drought_area12345_day7"],
    target_years = ty)
 
-r_7days_reoptimised_EV = create_summary("baseVPPwithEV"; 
+r_7days_reoptimised_EV = create_summary("baseVPPwithEV"; base_path=base_path, 
    samples=500, 
    storage_case="reoptimised", 
    ref_poe_scen_sets=[],

@@ -19,6 +19,7 @@ poe = 10
 scenario = 2
 
 base_path = "Z://"
+mkpath(joinpath(@__DIR__, "figures")) # Folder for the exported figures (created if it does not exist)
 resilience_folder = joinpath(base_path, "resilience", "heatwave-ref2017-ty2038-v5")
 
 pisp_input_folder = joinpath(base_path, "pisp-datasets", "base", "out-ref2017-poe10", "csv")

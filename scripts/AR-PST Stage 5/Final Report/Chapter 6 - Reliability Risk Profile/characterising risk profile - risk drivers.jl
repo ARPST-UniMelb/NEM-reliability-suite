@@ -9,6 +9,10 @@ using StatsPlots
 
 include(joinpath(@__DIR__, "../../../../functions/all_functions.jl"));
 
+# Folder with all datasets and simulation results (change to your local data folder)
+base_path = "Z://"
+mkpath(joinpath(@__DIR__, "figures")) # Folder for the exported figures (created if it does not exist)
+
 #%%
 
 
@@ -16,19 +20,19 @@ ref_poe_scen_sets = [(ref, poe, 2) for ref in collect(2011:2023) for poe in [10,
 samples = 100
 
 
-r_greedy =  create_summary("baseVPP";
+r_greedy =  create_summary("baseVPP"; base_path=base_path,
    samples=samples, 
    storage_case="greedy", 
    ref_poe_scen_sets=ref_poe_scen_sets,
    )
 
-r_derated = create_summary("baseVPP";
+r_derated = create_summary("baseVPP"; base_path=base_path,
    samples=samples, 
    storage_case="derated", 
    ref_poe_scen_sets=ref_poe_scen_sets,
    )
 
-r_reoptimised = create_summary("baseVPP";
+r_reoptimised = create_summary("baseVPP"; base_path=base_path,
    samples=samples, 
    storage_case="reoptimised", 
    ref_poe_scen_sets=ref_poe_scen_sets,

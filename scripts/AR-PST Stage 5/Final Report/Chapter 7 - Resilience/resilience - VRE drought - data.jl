@@ -9,8 +9,11 @@ using PRAS
 using PRASNEM
 using Statistics
 
-include("../../../../../functions/read_results.jl")
-include("../../../../functions/assess_adequacy_resilience.jl");
+include("../../../../functions/all_functions.jl");
+
+# Folder with all datasets and simulation results (change to your local data folder)
+base_path = "Z://"
+mkpath(joinpath(@__DIR__, "figures")) # Folder for the exported figures (created if it does not exist)
 
 
 #%%
@@ -20,8 +23,8 @@ case = "base"
 target_year = 2040
 
 
-pras_folder = joinpath("Z:/", "pras-files", case, "out-ref$(ref_scen_set[1])-poe$(ref_scen_set[2])")
-pisp_input_folder = joinpath("Z:/", "pisp-datasets", "base", "out-ref$(ref_scen_set[1])-poe$(ref_scen_set[2])", "csv")
+pras_folder = joinpath(base_path, "pras-files", case, "out-ref$(ref_scen_set[1])-poe$(ref_scen_set[2])")
+pisp_input_folder = joinpath(base_path, "pisp-datasets", "base", "out-ref$(ref_scen_set[1])-poe$(ref_scen_set[2])", "csv")
 timeseries_folder = "schedule-$target_year"
 
 DER_parameters = PRASNEM.get_DER_parameters(; case="base")
@@ -33,8 +36,8 @@ sys = PRASNEM.create_pras_system(start_dt, end_dt, pisp_input_folder, timeseries
     line_alias_included=add_lines[target_year])
 sys = PRASNEM.updateStorageOutageDerating!(sys)
 
-pras_folder = joinpath("Z:/", "pras-files", case, "out-ref$(ref_scen_set[1])-poe50")
-pisp_input_folder = joinpath("Z:/", "pisp-datasets", "base", "out-ref$(ref_scen_set[1])-poe50", "csv")
+pras_folder = joinpath(base_path, "pras-files", case, "out-ref$(ref_scen_set[1])-poe50")
+pisp_input_folder = joinpath(base_path, "pisp-datasets", "base", "out-ref$(ref_scen_set[1])-poe50", "csv")
 
 #%%
 

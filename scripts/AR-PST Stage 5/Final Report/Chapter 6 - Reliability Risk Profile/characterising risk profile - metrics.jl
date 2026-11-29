@@ -7,7 +7,11 @@ using PRAS
 using SchedNEM
 using StatsPlots
 
-include(joinpath(@__DIR__, "../../../functions/all_functions.jl"));
+include(joinpath(@__DIR__, "../../../../functions/all_functions.jl"));
+
+# Folder with all datasets and simulation results (change to your local data folder)
+base_path = "Z://"
+mkpath(joinpath(@__DIR__, "figures")) # Folder for the exported figures (created if it does not exist)
 
 #%%
 
@@ -17,10 +21,10 @@ samples = 100
 case = "baseVPP"
 storage_case = "reoptimised"
 
-pras_folder = joinpath("Z:/", "pras-files", case)
+pras_folder = joinpath(base_path, "pras-files", case)
 pras_filenames = readdir(joinpath(pras_folder, readdir(pras_folder)[1]))
 
-results_folder = "Z:/results/$case/"
+results_folder = joinpath(base_path, "results/$case/")
 
 ref_poe_scen_sets = [(yr, poe, 2) for yr in collect(2011:2023) for poe in [10, 50]]
 
@@ -111,21 +115,21 @@ savefig(joinpath(@__DIR__, "figures", "7-NEUE_per_ref_year.png"))
 
 ref_poe_scen_sets = [(ref, poe, 2) for ref in collect(2011:2023) for poe in [10, 50]]
 
-r_greedy = create_summary("baseVPP"; 
+r_greedy = create_summary("baseVPP"; base_path=base_path, 
    samples=100, 
    storage_case="greedy", 
    ref_poe_scen_sets=ref_poe_scen_sets,
    apply_demand_weights=true, 
    )
 
-r_derated = create_summary("baseVPP"; 
+r_derated = create_summary("baseVPP"; base_path=base_path, 
    samples=100, 
    storage_case="derated", 
    ref_poe_scen_sets=ref_poe_scen_sets,
    apply_demand_weights=true, 
    )
 
-r = create_summary("baseVPP"; 
+r = create_summary("baseVPP"; base_path=base_path, 
    samples=100, 
    storage_case="reoptimised", 
    ref_poe_scen_sets=ref_poe_scen_sets,
@@ -381,13 +385,13 @@ ref_poe_scen_sets[15]
 findall(r.ens[3,:,:] .< r_greedy.ens[3,:,:])
 
 
-path = joinpath("Z:/results/baseVPP/out-ref2018-poe10/ty2035/sf_samples_reoptimised_s2_batch1.csv")
+path = joinpath(base_path, "results/baseVPP/out-ref2018-poe10/ty2035/sf_samples_reoptimised_s2_batch1.csv")
 
 SchedNEM.eensFromSfMatrix(path)
-ens_reopt = SchedNEM.ensFromSfMatrix("Z:/results/baseVPP/out-ref2018-poe10/ty2035/sf_samples_reoptimised_s2_batch1.csv")
-ens_greedy = SchedNEM.ensFromSfMatrix("Z:/results/baseVPP/out-ref2018-poe10/ty2035/sf_samples_greedy_s2_batch1.csv")
+ens_reopt = SchedNEM.ensFromSfMatrix(joinpath(base_path, "results/baseVPP/out-ref2018-poe10/ty2035/sf_samples_reoptimised_s2_batch1.csv"))
+ens_greedy = SchedNEM.ensFromSfMatrix(joinpath(base_path, "results/baseVPP/out-ref2018-poe10/ty2035/sf_samples_greedy_s2_batch1.csv"))
 
-sys = PRAS.SystemModel(joinpath("Z:/pras-files/baseVPP/out-ref2018-poe10", "2035-01-01_to_2035-12-31_s2_all_regions_incl_line_9_10_18_23_25_29_30_34_45_49_50_51.pras"))
+sys = PRAS.SystemModel(joinpath(base_path, "pras-files/baseVPP/out-ref2018-poe10", "2035-01-01_to_2035-12-31_s2_all_regions_incl_line_9_10_18_23_25_29_30_34_45_49_50_51.pras"))
 PRASNEM.updateStorageOutageDerating!(sys)
 
 sfsamples, = assess(sys, SequentialMonteCarlo(samples=100, seed=1), ShortfallSamples())
@@ -398,9 +402,9 @@ findall(ens_reopt .< ens_greedy)
 
 ens_greedy
 
-s = SchedNEM.read_schedule(joinpath("Z:/schedules/baseVPP/out-ref2018-poe10/ty2035/2035-ref2018-poe10-s2.h5"))
+s = SchedNEM.read_schedule(joinpath(base_path, "schedules/baseVPP/out-ref2018-poe10/ty2035/2035-ref2018-poe10-s2.h5"))
 
-sf_expectation = SchedNEM.readSfMatrix(joinpath("Z:/results/baseVPP/out-ref2018-poe10/ty2035/sf_samples_expectation_s2_batch1.csv"))
+sf_expectation = SchedNEM.readSfMatrix(joinpath(base_path, "results/baseVPP/out-ref2018-poe10/ty2035/sf_samples_expectation_s2_batch1.csv"))
 
 sum(sf_expectation, dims=(1,2))[:]
 
@@ -408,10 +412,10 @@ sfsamples.shortfall
 
 #%%
 
-sys = PRAS.SystemModel(joinpath("Z:/pras-files/baseVPP/out-ref2018-poe10", "2035-01-01_to_2035-12-31_s2_all_regions_incl_line_9_10_18_23_25_29_30_34_45_49_50_51.pras"))
+sys = PRAS.SystemModel(joinpath(base_path, "pras-files/baseVPP/out-ref2018-poe10", "2035-01-01_to_2035-12-31_s2_all_regions_incl_line_9_10_18_23_25_29_30_34_45_49_50_51.pras"))
 PRASNEM.updateStorageOutageDerating!(sys)
 
-m = SchedNEM.build_operation_model(sys; input_folder="Z:/pisp-datasets/base/out-ref2018-poe10/csv/",
+m = SchedNEM.build_operation_model(sys; input_folder=joinpath(base_path, "pisp-datasets/base/out-ref2018-poe10/csv/"),
    optimiser=Gurobi.Optimizer(),
    DER_parameters=PRASNEM.get_DER_parameters(; case="baseVPP"))
 
@@ -441,14 +445,14 @@ scatter(sf_expectation[:], sf_expectation_new.shortfall[:])
 #%%
 
 ref_poe_scen_sets_test = [(ref, poe, 2) for ref in [2011,2015] for poe in [10]]
-r_test = create_summary("base"; 
+r_test = create_summary("base"; base_path=base_path, 
    samples=100, 
    storage_case="reoptimised", 
    ref_poe_scen_sets=ref_poe_scen_sets_test,
    apply_demand_weights=true, 
    )
 
-r_test_greedy = create_summary("base"; 
+r_test_greedy = create_summary("base"; base_path=base_path, 
    samples=100, 
    storage_case="greedy", 
    ref_poe_scen_sets=ref_poe_scen_sets_test,

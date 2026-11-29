@@ -12,79 +12,83 @@ using PRASNEM
 using Statistics
 using StatsPlots
 
-include("../../../../../functions/read_results.jl")
+include("../../../../functions/all_functions.jl");
+
+# Folder with all datasets and simulation results (change to your local data folder)
+base_path = "Z://"
+mkpath(joinpath(@__DIR__, "figures")) # Folder for the exported figures (created if it does not exist)
 
 #%%
 
-r_greedy = create_summary("baseVPP"; 
+r_greedy = create_summary("baseVPP"; base_path=base_path, 
    samples=500, 
    storage_case="greedy", 
    ref_poe_scen_sets=[],
    resilience_events=["out-ref2019-poe50-vre_drought_area12345_day1"],)
 
-r_derated = create_summary("baseVPP";
+r_derated = create_summary("baseVPP"; base_path=base_path,
    samples=500, 
    storage_case="derated", 
    ref_poe_scen_sets=[],
    resilience_events=["out-ref2019-poe50-vre_drought_area12345_day1"],)
 
-r_reoptimised = create_summary("baseVPP";
+r_reoptimised = create_summary("baseVPP"; base_path=base_path,
    samples=500, 
    storage_case="reoptimised", 
    ref_poe_scen_sets=[],
    resilience_events=["out-ref2019-poe50-vre_drought_area12345_day1"],)
 
-r_3days_greedy = create_summary("baseVPP"; 
+r_3days_greedy = create_summary("baseVPP"; base_path=base_path, 
    samples=500, 
    storage_case="greedy", 
    ref_poe_scen_sets=[],
    resilience_events=["out-ref2019-poe50-vre_drought_area12345_day3"])
 
-r_3days_derated = create_summary("baseVPP"; 
+r_3days_derated = create_summary("baseVPP"; base_path=base_path, 
    samples=500, 
    storage_case="derated", 
    ref_poe_scen_sets=[],
    resilience_events=["out-ref2019-poe50-vre_drought_area12345_day3"])
 
-r_3days_reoptimised = create_summary("baseVPP"; 
+r_3days_reoptimised = create_summary("baseVPP"; base_path=base_path, 
    samples=500, 
    storage_case="reoptimised", 
    ref_poe_scen_sets=[],
    resilience_events=["out-ref2019-poe50-vre_drought_area12345_day3"])
 
-r_7days_greedy = create_summary("baseVPP"; 
+r_7days_greedy = create_summary("baseVPP"; base_path=base_path, 
    samples=500, 
    storage_case="greedy", 
    ref_poe_scen_sets=[],
    resilience_events=["out-ref2019-poe50-vre_drought_area12345_day7"])
 
-r_7days_derated = create_summary("baseVPP"; 
+r_7days_derated = create_summary("baseVPP"; base_path=base_path, 
    samples=500, 
    storage_case="derated", 
    ref_poe_scen_sets=[],
    resilience_events=["out-ref2019-poe50-vre_drought_area12345_day7"])
 
-r_7days_reoptimised = create_summary("baseVPP"; 
+r_7days_reoptimised = create_summary("baseVPP"; base_path=base_path, 
    samples=500, 
    storage_case="reoptimised", 
    ref_poe_scen_sets=[],
    resilience_events=["out-ref2019-poe50-vre_drought_area12345_day7"])
 
-r_7days_reoptimised_large_bess = create_summary("larger-bess_baseVPP"; 
+r_7days_reoptimised_large_bess = create_summary("larger-bess_baseVPP"; base_path=base_path, 
    samples=500, 
    storage_case="reoptimised", 
    ref_poe_scen_sets=[],
    resilience_events=["out-ref2019-poe50-vre_drought_area12345_day7"],
    target_years =[2040])
 
-r_7days_greedy_large_bess = create_summary("larger-bess_baseVPP"; 
+r_7days_greedy_large_bess = create_summary("larger-bess_baseVPP"; base_path=base_path, 
    samples=500, 
    storage_case="greedy", 
    ref_poe_scen_sets=[],
    resilience_events=["out-ref2019-poe50-vre_drought_area12345_day7"],
    target_years =[2040])
 
-r_7days_derated_large_bess = create_summary("larger-bess_baseVPP"; 
+r_7days_derated_large_bess = create_summary("larger-bess_baseVPP"; base_path=base_path, 
    samples=500, 
    storage_case="derated", 
    ref_poe_scen_sets=[],
@@ -249,13 +253,13 @@ plot(p1, p4, p2, p5, p3, p6, layout=(3,2), size=(1300, 900),
 
 ty = 2040
 
-r_7days_reoptimised = create_summary("baseVPP"; 
+r_7days_reoptimised = create_summary("baseVPP"; base_path=base_path, 
    samples=500, 
    storage_case="reoptimised", 
    ref_poe_scen_sets=[],
    resilience_events=["out-ref2019-poe50-vre_drought_area12345_day7"])
 
-r_7days_reoptimised_DR = create_summary("baseDR"; 
+r_7days_reoptimised_DR = create_summary("baseDR"; base_path=base_path, 
    samples=500, 
    storage_case="reoptimised", 
    ref_poe_scen_sets=[],

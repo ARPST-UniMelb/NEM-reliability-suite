@@ -17,11 +17,12 @@ scenarios = [1,2,3]
 # Optional parameters that include buildout scenarios of storage and gas generation - else keep empty
 ref_poe_scen_sets = [(2011, 10, 2), (2019,50, 2)]
 
-base_folder = "Z:/"
+# Folder with all datasets and simulation results (change to your local data folder)
+base_path = "Z://"
 buildout_case = "base"
 case = "baseVPP"
-pisp_base_path = joinpath(base_folder, "pisp-datasets", buildout_case)
-pras_base_path = joinpath(base_folder, "pras-files", case)
+pisp_base_path = joinpath(base_path, "pisp-datasets", buildout_case)
+pras_base_path = joinpath(base_path, "pras-files", case)
 
 
 add_lines = PRASNEM.get_added_lines_per_year()

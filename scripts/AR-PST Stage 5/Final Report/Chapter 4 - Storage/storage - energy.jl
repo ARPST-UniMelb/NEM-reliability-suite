@@ -12,13 +12,17 @@ include(joinpath(@__DIR__, "../../../../functions/all_functions.jl"));
 
 
 #%%
+# Folder with all datasets and simulation results (change to your local data folder)
+base_path = "Z://"
+mkpath(joinpath(@__DIR__, "figures")) # Folder for the exported figures (created if it does not exist)
+
 target_year = 2040
 ref = 2011
 poe = 10
 case = "baseVPP"
-pras_folder = joinpath("Z:/", "pras-files", case)
+pras_folder = joinpath(base_path, "pras-files", case)
 pras_filenames = readdir(joinpath(pras_folder, readdir(pras_folder)[1]))
-schedules_folder = "Z:/schedules/$case/"
+schedules_folder = joinpath(base_path, "schedules", case)
 
 
 sys = PRAS.SystemModel(joinpath(pras_folder, "out-ref$(ref)-poe$(poe)", pras_filenames[findfirst(x -> occursin("$(target_year)-", x), pras_filenames)]))

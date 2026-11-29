@@ -11,6 +11,10 @@ using StatsPlots
 
 include(joinpath(@__DIR__, "../../../functions/all_functions.jl"));
 
+# Folder with all datasets and simulation results (change to your local data folder)
+base_path = "Z://"
+mkpath(joinpath(@__DIR__, "figures")) # Folder for the exported figures (created if it does not exist)
+
 #%%
 
 
@@ -19,21 +23,21 @@ target_years = collect(2025:5:2040)
 samples = 500
 storage_case = "reoptimised"
 
-r_supply = create_summary("base";
+r_supply = create_summary("base"; base_path=base_path,
    samples=samples, 
    storage_case=storage_case,  
    ref_poe_scen_sets=ref_poe_scen_sets,
    resilience_events=[],
    )
 
-r_EV = create_summary("baseEV";
+r_EV = create_summary("baseEV"; base_path=base_path,
    samples=samples, 
    storage_case=storage_case, 
    ref_poe_scen_sets=ref_poe_scen_sets,
    resilience_events=[],
    )
 
-r_VPP = create_summary("baseVPP";
+r_VPP = create_summary("baseVPP"; base_path=base_path,
    samples=samples, 
    storage_case=storage_case,  
    ref_poe_scen_sets=ref_poe_scen_sets,
@@ -41,7 +45,7 @@ r_VPP = create_summary("baseVPP";
    )
 
 
-r_DRnoVPP = create_summary("baseDRnoVPP";
+r_DRnoVPP = create_summary("baseDRnoVPP"; base_path=base_path,
    samples=100,#samples, 
    storage_case=storage_case,  
    ref_poe_scen_sets=ref_poe_scen_sets,

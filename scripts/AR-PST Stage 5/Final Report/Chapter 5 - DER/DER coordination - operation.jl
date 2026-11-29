@@ -9,7 +9,11 @@ using PRAS
 using SchedNEM
 using StatsPlots
 
-include(joinpath(@__DIR__, "../../../functions/all_functions.jl"));
+include(joinpath(@__DIR__, "../../../../functions/all_functions.jl"));
+
+# Folder with all datasets and simulation results (change to your local data folder)
+base_path = "Z://"
+mkpath(joinpath(@__DIR__, "figures")) # Folder for the exported figures (created if it does not exist)
 
 #%%
 
@@ -18,21 +22,21 @@ target_years = collect(2025:5:2040)
 samples = 500
 
 
-r_supply_greedy = create_summary("base";
+r_supply_greedy = create_summary("base"; base_path=base_path,
    samples=samples, 
    storage_case="greedy",  
    ref_poe_scen_sets=ref_poe_scen_sets,
    resilience_events=[],
    )
 
-r_supply_derated = create_summary("base";
+r_supply_derated = create_summary("base"; base_path=base_path,
    samples=samples, 
    storage_case="derated",  
    ref_poe_scen_sets=ref_poe_scen_sets,
    resilience_events=[],
    )
 
-r_supply_reoptimised = create_summary("base";
+r_supply_reoptimised = create_summary("base"; base_path=base_path,
    samples=samples, 
    storage_case="reoptimised",  
    ref_poe_scen_sets=ref_poe_scen_sets,
@@ -40,21 +44,21 @@ r_supply_reoptimised = create_summary("base";
    )
 
 
-rVPP_greedy = create_summary("baseVPP";
+rVPP_greedy = create_summary("baseVPP"; base_path=base_path,
    samples=samples, 
    storage_case="greedy",  
    ref_poe_scen_sets=ref_poe_scen_sets,
    resilience_events=[],
    )
 
-rVPP_derated = create_summary("baseVPP";
+rVPP_derated = create_summary("baseVPP"; base_path=base_path,
    samples=samples, 
    storage_case="derated",  
    ref_poe_scen_sets=ref_poe_scen_sets,
    resilience_events=[],
    )
 
-rVPP_reoptimised = create_summary("baseVPP";
+rVPP_reoptimised = create_summary("baseVPP"; base_path=base_path,
    samples=samples, 
    storage_case="reoptimised",  
    ref_poe_scen_sets=ref_poe_scen_sets,
@@ -62,63 +66,63 @@ rVPP_reoptimised = create_summary("baseVPP";
    )
 
 
-rDR_greedy = create_summary("baseDR";
+rDR_greedy = create_summary("baseDR"; base_path=base_path,
    samples=samples, 
    storage_case="greedy",  
    ref_poe_scen_sets=ref_poe_scen_sets,
    resilience_events=[],
    )
 
-rDR_derated = create_summary("baseDR";
+rDR_derated = create_summary("baseDR"; base_path=base_path,
    samples=samples, 
    storage_case="derated",  
    ref_poe_scen_sets=ref_poe_scen_sets,
    resilience_events=[],
    )
 
-rDR_reoptimised = create_summary("baseDR";
+rDR_reoptimised = create_summary("baseDR"; base_path=base_path,
    samples=samples, 
    storage_case="reoptimised",  
    ref_poe_scen_sets=ref_poe_scen_sets,
    resilience_events=[],
    )
 
-rDRnoVPP_greedy = create_summary("baseDRnoVPP";
+rDRnoVPP_greedy = create_summary("baseDRnoVPP"; base_path=base_path,
    samples=samples, 
    storage_case="greedy",  
    ref_poe_scen_sets=ref_poe_scen_sets,
    resilience_events=[],
    )
 
-rDRnoVPP_derated = create_summary("baseDRnoVPP";
+rDRnoVPP_derated = create_summary("baseDRnoVPP"; base_path=base_path,
    samples=samples,
    storage_case="derated",
    ref_poe_scen_sets=ref_poe_scen_sets,
    resilience_events=[],
    )
 
-rDRnoVPP_reoptimised = create_summary("baseDRnoVPP";
+rDRnoVPP_reoptimised = create_summary("baseDRnoVPP"; base_path=base_path,
    samples=samples,
    storage_case="reoptimised",
    ref_poe_scen_sets=ref_poe_scen_sets,
    resilience_events=[],
    )
 
-rEV_greedy = create_summary("baseEV";
+rEV_greedy = create_summary("baseEV"; base_path=base_path,
    samples=samples, 
    storage_case="greedy",  
    ref_poe_scen_sets=ref_poe_scen_sets,
    resilience_events=[],
    )
 
-rEV_derated = create_summary("baseEV";
+rEV_derated = create_summary("baseEV"; base_path=base_path,
    samples=samples,
    storage_case="derated",
    ref_poe_scen_sets=ref_poe_scen_sets,
    resilience_events=[],
    )
 
-rEV_reoptimised = create_summary("baseEV";
+rEV_reoptimised = create_summary("baseEV"; base_path=base_path,
    samples=samples,
    storage_case="reoptimised",
    ref_poe_scen_sets=ref_poe_scen_sets,

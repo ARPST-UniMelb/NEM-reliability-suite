@@ -4,8 +4,12 @@ using PISP
 #%% ====================================================================================
 # And now run the workflow to generate results for specific buildout cases
 
-download_path = joinpath("Z://", "pisp-downloads") #joinpath("C:/Users/tkopka/Documents/data", "pisp-downloads")
-output_root = joinpath("Z://", "pisp-datasets") #joinpath("C:/Users/tkopka/Documents/data", "pisp-datasets")
+# Folder with all datasets and simulation results (change to your local data folder)
+base_path = "Z://"
+
+# Folder with the original 2024 ISP files (downloaded before June 2026, see README) - hence download_from_AEMO = false below
+download_path = joinpath(base_path, "pisp-downloads")
+output_root = joinpath(base_path, "pisp-datasets")
 
 # Set parameters (see all parameters below)
 reference_traces = vcat([4006], collect(2011:2023))  # Use 4006 for the reference trace of the ODP
@@ -18,7 +22,7 @@ ref_poe_sets = [(ref, poe) for ref in reference_traces for poe in poes]
 # Optional parameters that include buildout scenarios of storage and gas generation
 buildout_filepath  = normpath(joinpath(@__DIR__, "base_buildout.xlsx"))
 sc_buildouts       = Dict(1 => "buildout_odp_s2", 2 => "buildout_odp_s2", 3 => "buildout_odp_s2")
-case_path_output = joinpath(output_root, "more-bess")
+case_path_output = joinpath(output_root, "base")
 
 for (reference_trace, poe) in ref_poe_sets
     println("Creating datasets for reference trace $reference_trace and POE $poe...")
@@ -32,7 +36,7 @@ for (reference_trace, poe) in ref_poe_sets
         write_csv          = true,
         write_arrow        = false,
         scenarios          = [2], #[1,2,3],
-        write_traces       = false,
+        write_traces       = true,
         buildout_filepath  = buildout_filepath,
         sc_buildouts       = sc_buildouts,)
 end
